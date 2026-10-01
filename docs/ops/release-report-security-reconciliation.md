@@ -10,8 +10,9 @@ the repo. This document is the authoritative outcome.
 - No finding is ranked Medium or higher for the posted artifact, and nothing
   blocks publication.
 - The only work done now is documentation: the not-for-network warnings in
-  `README.md`, the `sa_select` docstring, and comments at the pickle, `exec`
-  and `os.system` sites.
+  `README.md`, the `sa_select` docstring, and comments at the pipeline's `exec`
+  and `os.system` sites. The vendored calculator file is left unedited, because
+  `tests/test_sensitivity_data` pins its checksum; README covers its pickle use.
 - All code hardening is deferred to the backlog in
   [the plan](../plans/release-report-security-plan.md), in the revised order
   given below.

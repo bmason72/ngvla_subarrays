@@ -6,8 +6,9 @@ is required for publication.
 V2 from Medium to **Low**, because they need write access to build inputs. bmason
 chose to fix only Medium-and-above findings, so no generator changes are scheduled.
 The only work done now is the not-for-network warnings (README, `sa_select`
-docstring, and comments at the calculator and pipeline pickle, `exec` and
-`os.system` sites).
+docstring, and comments at the taperability pipeline's `exec` and
+`os.system` sites). The vendored calculator
+file itself is left unedited: `tests/test_sensitivity_data` pins its checksum.
 
 If this backlog is picked up, use the **revised order and amendments** below. They
 take precedence over the original phases, which follow unchanged as Codex wrote them.

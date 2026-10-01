@@ -169,10 +169,6 @@ def sigma_ps_fn( subarray = 'core', freq = -1, type_cal = 'continuum', \
         print ('theta {0} must be either -1 or >0'.format(theta))
         sys.exit(0)
         
-    # SECURITY: pickle.load runs arbitrary code from the file it reads.  These
-    # are fixed, repository-owned files, which is fine for local use; do not
-    # expose this calculator as a network service without replacing pickle
-    # (see docs/ops/release-report-security-reconciliation.md).
     try:
         with open( 'receiver_data.pkl','rb') as in1:
             receiver_data = pickle.load(in1)                           
