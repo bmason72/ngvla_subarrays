@@ -16,6 +16,7 @@ on any path below to see its full history.
 | [plans/PLAN-session-log.md](plans/PLAN-session-log.md) | Dated session deltas and hand-off state, 15 Jul to 4 Sep 2026; new deltas append here (split from PLAN.md lines 483-988) | active |
 | [plans/mfs-campaigns-detail.md](plans/mfs-campaigns-detail.md) | Long-form MFS broadband continuum campaign design and implementation status (split from PLAN.md lines 1083-1324) | active, in progress |
 | [plans/RELEASE_PLAN.md](plans/RELEASE_PLAN.md) | MVP release plan per WRAPUP: scope, T0-T6 task list, progress notes | active, status blocks stopped 18-19 Aug; see docs/worklog/mfs-campaigns.md for current state |
+| [plans/release-report-security-plan.md](plans/release-report-security-plan.md) | Publication gate for the public HTML report, plus the deferred security-hardening backlog in revised order | reconciled 1 Oct 2026; backlog deferred |
 | [plans/WRAPUP.md](plans/WRAPUP.md) | bmason's 17 Aug 2026 release scope and working guidelines; supersedes PLAN.md on conflicts | active, scope authority |
 | [plans/NEXT_AGENT.md](plans/NEXT_AGENT.md) | Hand-off sheet: where things stand, immediate queue, working agreements, sharp edges | active, last updated 6 Sep 2026 |
 | [plans/MFS_CAMPAIGN_PLAN.md](plans/MFS_CAMPAIGN_PLAN.md) | Summary plan for Ka-band MFS taperability campaigns: scope, assumptions, pilots, task sequence | active, implementation in progress |
@@ -36,6 +37,8 @@ on any path below to see its full history.
 | [ops/RUN_CAMPAIGNS.md](ops/RUN_CAMPAIGNS.md) | Slurm campaign copy-paste run sheet with live commands and dated wave history | active |
 | [ops/POLISH_AND_STORAGE.md](ops/POLISH_AND_STORAGE.md) | How polish refinement samples; what moved from $SCRATCH to $WORK | active |
 | [ops/editing-report-prose.md](ops/editing-report-prose.md) | Where the report's "Explanation" prose lives, which exact phrases are pinned by tests, and how to rebuild/check one page | active |
+| [ops/release-report-security-review.md](ops/release-report-security-review.md) | Security review of the 24 Sep 2026 release HTML and its generator, with evidence and conditional risk ratings | ratings superseded by the reconciliation |
+| [ops/release-report-security-reconciliation.md](ops/release-report-security-reconciliation.md) | Authoritative outcome of the Codex and Claude security reviews: verdicts, findings Codex missed, plan critique, publication gate | reconciled with bmason, 1 Oct 2026 |
 | [postmortems/2026-07-06-curve-anomaly.md](postmortems/2026-07-06-curve-anomaly.md) | Post-mortem of eta-curve pop-ups and drop-outs: three mechanisms, census, fix plan | completed; fixes landed in the v3 engine |
 | [archive/plans/NEXT_AGENT_old.md](archive/plans/NEXT_AGENT_old.md) | Kickoff prompt from a previous dev iteration | superseded |
 | [archive/plans/campaign_proposal_revd_snapshot.md](archive/plans/campaign_proposal_revd_snapshot.md) | Proposal for Rev D and snapshot campaigns, approved 10 Jul 2026 | completed |

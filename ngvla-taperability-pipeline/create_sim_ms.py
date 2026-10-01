@@ -24,6 +24,8 @@ except:
     raise Exception('output directory {0} already exists'.format(outdir))
 
 
+# SECURITY: shell string built from config values -- fine for local use with
+# trusted settings; use shutil.copy before taking these values from anyone else.
 os.system('cp run_all.py {0}'.format(outdir))
 os.system('cp {0} {1}'.format(configuration, outdir))
 

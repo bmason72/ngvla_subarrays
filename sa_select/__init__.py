@@ -19,6 +19,13 @@ Typical use:
 See docs/plans/PLAN.md and the memos (55/65/67/72/76/121) for the method.  Curve data in
 sa_select/data/ is currently BOOTSTRAP data derived from memo 121 (pre-Rev-F
 simulations) -- a stand-in until the Rev F curves are generated.
+
+Security: sa_select is a local library/CLI.  It loads only JSON/CSV at run
+time, but it has not been designed or reviewed as a network service (no input
+limits, authentication or rate limiting), and it sits beside the vendored
+sensitivity calculator (pickle) and taperability pipeline (exec, os.system).
+Do not expose any of them on the internet without the fixes listed in
+docs/ops/release-report-security-reconciliation.md.
 """
 
 from .schema import (ObservingRequest, SubarrayInfo, CurveSample, Candidate,

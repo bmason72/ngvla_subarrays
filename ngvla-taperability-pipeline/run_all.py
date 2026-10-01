@@ -44,6 +44,8 @@ TA_list = np.logspace(1.5,3,15) # suitable for plains array
 #TA_list = np.logspace(-0.8,4,15)  # suitable for main+lba array
 
 
+# SECURITY: exec() of local scripts, by design for a CASA batch pipeline.
+# Local use only; never run with untrusted inputs or as a service.
 exec(open("create_sim_ms.py").read())
 
 exec(open("create_images.py").read())

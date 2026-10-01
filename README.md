@@ -26,6 +26,17 @@ documents the method, the runbook, and the Python interface. `docs/architecture/
 covers how the reports measure and present PSF quality (half-power width,
 restoring beam, confusion, nearest-PSF lookup).
 
+## Security note
+
+The release HTML page (`make_report.py --combined --release`) is a static,
+self-contained file reviewed for public posting
+(`docs/ops/release-report-security-reconciliation.md`, 1 Oct 2026).  The Python
+code is **not** fit to run as an internet-facing service as is: the vendored
+sensitivity calculator unpickles its data files, the taperability pipeline uses
+`exec()` and `os.system`, and `sa_select` has no input limits, authentication
+or rate limiting.  Fix those first (see the reconciliation doc) if a web
+service is ever wanted.
+
 ## Layout
 
 | Path | What it is |
