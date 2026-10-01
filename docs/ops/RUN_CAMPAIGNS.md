@@ -15,6 +15,9 @@ subarrays, so the released curves for the other fourteen cannot be touched
 
 ```bash
 # what was launched (prep first, gate on the seed beams, then the rest)
+# adding a brand-new subarray name (not just restricting a run to existing
+# ones)? see docs/ops/ADDING_A_SUBARRAY.md first -- --subarrays here only
+# restricts an already-defined/offered set, it does not define one.
 bash /home1/10240/bmason72/Code/ngvla_subarrays/curvegen/submit_campaign.sh \
   revF track --prep-only \
   --subarrays "spiral+5 spiral+10 mid+spiral+5 mid+spiral+10" \

@@ -5,12 +5,14 @@
   --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
   --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7;
   --ring: rgba(11,11,11,0.10);
-  --s-core: #2a78d6; --s-spiral: #1baf7a; --s-mid: #eda100;
-  --s-core-spiral: #008300; --s-spiral-mid: #4a3aa7; --s-core-mid: #e34948;
-  --s-main: #e87ba4; --s-core-inner: #eb6834;
-  --s-long: #00b3b3; --s-mid-long: #8b5a2b; --s-spiral-mid-long: #7c3aed;
-  --s-main-long: #d11d6b; --s-spiral-core-outer: #64748b;
-  --s-mid-spiral-core-outer: #b07d00; --s-long-mid-spiral-core-outer: #4b4b4b;
+  --s-core: #9f49f3; --s-spiral: #d52aa2; --s-mid: #cf2ab6;
+  --s-core-spiral: #898422; --s-spiral-mid: #27956d; --s-core-mid: #5572f3;
+  --s-main: #268cb3; --s-core-inner: #928022;
+  --s-long: #b22ff3; --s-mid-long: #7f8822; --s-spiral-mid-long: #2380e2;
+  --s-main-long: #27975d; --s-spiral-core-outer: #cf5521;
+  --s-mid-spiral-core-outer: #e12b67; --s-long-mid-spiral-core-outer: #c36121;
+  --s-spiral-5: #728c22; --s-spiral-10: #3978f3;
+  --s-mid-spiral-5: #be2cdf; --s-mid-spiral-10: #a17922;
   --good: #0ca30c; --warning: #fab219; --flag-row: rgba(198,40,40,0.10);
 }
 @media (prefers-color-scheme: dark) {
@@ -18,12 +20,14 @@
     --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
     --muted: #898781; --grid: #2c2c2a; --axis: #383835;
     --ring: rgba(255,255,255,0.10);
-    --s-core: #3987e5; --s-spiral: #199e70; --s-mid: #c98500;
-    --s-core-spiral: #008300; --s-spiral-mid: #9085e9; --s-core-mid: #e66767;
-    --s-main: #d55181; --s-core-inner: #d95926;
-    --s-long: #14c4c4; --s-mid-long: #a56c39; --s-spiral-mid-long: #9563f0;
-    --s-main-long: #e24a86; --s-spiral-core-outer: #8b98ad;
-    --s-mid-spiral-core-outer: #cf9a1a; --s-long-mid-spiral-core-outer: #8a8a8a;
+    --s-core: #9b3bf2; --s-spiral: #cc289b; --s-mid: #c628ae;
+    --s-core-spiral: #837e20; --s-spiral-mid: #258f68; --s-core-mid: #4e6af2;
+    --s-main: #2485ab; --s-core-inner: #8b7a20;
+    --s-long: #ab2be8; --s-mid-long: #798220; --s-spiral-mid-long: #217bd8;
+    --s-main-long: #259058; --s-spiral-core-outer: #c5511f;
+    --s-mid-spiral-core-outer: #d72862; --s-long-mid-spiral-core-outer: #ba5c1f;
+    --s-spiral-5: #6d8620; --s-spiral-10: #2d70f2;
+    --s-mid-spiral-5: #b52ad5; --s-mid-spiral-10: #9a7320;
     --flag-row: rgba(255,99,99,0.16);
   }
 }
@@ -31,24 +35,28 @@
   --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
   --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7;
   --ring: rgba(11,11,11,0.10);
-  --s-core: #2a78d6; --s-spiral: #1baf7a; --s-mid: #eda100;
-  --s-core-spiral: #008300; --s-spiral-mid: #4a3aa7; --s-core-mid: #e34948;
-  --s-main: #e87ba4; --s-core-inner: #eb6834;
-  --s-long: #00b3b3; --s-mid-long: #8b5a2b; --s-spiral-mid-long: #7c3aed;
-  --s-main-long: #d11d6b; --s-spiral-core-outer: #64748b;
-  --s-mid-spiral-core-outer: #b07d00; --s-long-mid-spiral-core-outer: #4b4b4b;
+  --s-core: #9f49f3; --s-spiral: #d52aa2; --s-mid: #cf2ab6;
+  --s-core-spiral: #898422; --s-spiral-mid: #27956d; --s-core-mid: #5572f3;
+  --s-main: #268cb3; --s-core-inner: #928022;
+  --s-long: #b22ff3; --s-mid-long: #7f8822; --s-spiral-mid-long: #2380e2;
+  --s-main-long: #27975d; --s-spiral-core-outer: #cf5521;
+  --s-mid-spiral-core-outer: #e12b67; --s-long-mid-spiral-core-outer: #c36121;
+  --s-spiral-5: #728c22; --s-spiral-10: #3978f3;
+  --s-mid-spiral-5: #be2cdf; --s-mid-spiral-10: #a17922;
   --flag-row: rgba(198,40,40,0.10);
 }
 :root[data-theme="dark"] {
   --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
   --muted: #898781; --grid: #2c2c2a; --axis: #383835;
   --ring: rgba(255,255,255,0.10);
-  --s-core: #3987e5; --s-spiral: #199e70; --s-mid: #c98500;
-  --s-core-spiral: #008300; --s-spiral-mid: #9085e9; --s-core-mid: #e66767;
-  --s-main: #d55181; --s-core-inner: #d95926;
-  --s-long: #14c4c4; --s-mid-long: #a56c39; --s-spiral-mid-long: #9563f0;
-  --s-main-long: #e24a86; --s-spiral-core-outer: #8b98ad;
-  --s-mid-spiral-core-outer: #cf9a1a; --s-long-mid-spiral-core-outer: #8a8a8a;
+  --s-core: #9b3bf2; --s-spiral: #cc289b; --s-mid: #c628ae;
+  --s-core-spiral: #837e20; --s-spiral-mid: #258f68; --s-core-mid: #4e6af2;
+  --s-main: #2485ab; --s-core-inner: #8b7a20;
+  --s-long: #ab2be8; --s-mid-long: #798220; --s-spiral-mid-long: #217bd8;
+  --s-main-long: #259058; --s-spiral-core-outer: #c5511f;
+  --s-mid-spiral-core-outer: #d72862; --s-long-mid-spiral-core-outer: #ba5c1f;
+  --s-spiral-5: #6d8620; --s-spiral-10: #2d70f2;
+  --s-mid-spiral-5: #b52ad5; --s-mid-spiral-10: #9a7320;
   --flag-row: rgba(255,99,99,0.16);
 }
 * { box-sizing: border-box; }
@@ -549,8 +557,17 @@ const SLOT = {"core":"--s-core","spiral":"--s-spiral","mid":"--s-mid",
   "spiral+mid+long":"--s-spiral-mid-long","main+long":"--s-main-long",
   "spiral+core-outer":"--s-spiral-core-outer",
   "mid+spiral+core-outer":"--s-mid-spiral-core-outer",
-  "long+mid+spiral+core-outer":"--s-long-mid-spiral-core-outer"};
+  "long+mid+spiral+core-outer":"--s-long-mid-spiral-core-outer",
+  "spiral+5":"--s-spiral-5", "spiral+10":"--s-spiral-10",
+  "mid+spiral+5":"--s-mid-spiral-5", "mid+spiral+10":"--s-mid-spiral-10"};
 const css = name => SLOT[name] ? `var(${SLOT[name]})` : 'var(--muted)';
+// Safe even for a name with no SLOT entry (e.g. a newly added subarray whose
+// color vars haven't been wired up yet) -- falls back to a name-derived slug
+// instead of throwing, so one missing entry can't blank the whole report.
+function slotClass(name) {
+  const v = SLOT[name];
+  return `las-${v ? v.slice(3) : String(name).replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
+}
 // DATA-derived state, rebound by bindData() whenever the campaign changes
 let ACTIVE, SKIRT_KEYS, DEFAULT_S0;
 let currentS0 = '0.10';
@@ -1541,7 +1558,7 @@ function curveChart(el, curves, opts) {
     const x = X(las.mas);
     svg.append(svgEl('line', {x1: X(las.mas), x2: X(las.mas), y1: M.t, y2: H - M.b,
       stroke: css(name), 'stroke-width': 1.2, 'stroke-dasharray': '3 4', opacity: 0.75,
-      'class': `las-${SLOT[name].slice(3)}`}));
+      'class': slotClass(name)}));
     const text = 'LAS ' + name + (las.provisional ? ' †' : '');
     lasLabels.push({name, x: x + 4, text, w: Math.max(56, text.length * 6.2)});
   }

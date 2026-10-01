@@ -32,6 +32,7 @@ on any path below to see its full history.
 | [architecture/ETA_JUMPS.md](architecture/ETA_JUMPS.md) | Why eta curves jump: sampling, skirt crossings, interpolation limits; when jumps are real | active |
 | [architecture/mstroh_comparison.md](architecture/mstroh_comparison.md) | Validation against Stroh's taper package; sqrt(2) beam-convention finding; what to adopt | active |
 | [architecture/curve-product-design.md](architecture/curve-product-design.md) | curveRefactor design note: versioned evaluated-envelope curve product, PSF attachment sizing, single Python/JS evaluation contract, additive migration | design note, 7 Sep 2026, implementation not started |
+| [ops/ADDING_A_SUBARRAY.md](ops/ADDING_A_SUBARRAY.md) | Checklist of every place that must change when a new subarray is added to a campaign (config, metadata, report colours, tests, memo) | active |
 | [ops/casaLocation.md](ops/casaLocation.md) | TACC Stampede3 CASA: casapy wrapper, quotas, MS and scratch layout | active |
 | [ops/SKILLS_INSTALL.md](ops/SKILLS_INSTALL.md) | How to install the ALMA, radio-analyst, and ngvla-imaging skills into Claude Code and Codex on this machine | active |
 | [ops/RUN_CAMPAIGNS.md](ops/RUN_CAMPAIGNS.md) | Slurm campaign copy-paste run sheet with live commands and dated wave history | active |

@@ -45,6 +45,11 @@ TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "report_template.html")
 
 # fixed series order & display names (color slots assigned in the template)
+# Adding a name here is NOT sufficient by itself: report_template.html's SLOT
+# map and --s-* colours (all four theme blocks) must gain a matching entry too,
+# or renderAll() aborts and every chart on the page goes blank (24 Sep 2026
+# bug, docs/worklog/spiral-plus.md; guarded by tests/test_report_slots.py).
+# Full sequence: docs/ops/ADDING_A_SUBARRAY.md.
 ORDER = ["core", "spiral", "mid", "core+spiral", "spiral+mid",
          "main", "core-inner",
          # memo-121 long-baseline + outer-core campaign (added 7 Jul 2026)

@@ -207,6 +207,11 @@ REVF_DIR = _COMPONENT_DIRS["revF"]
 # 'long' and its combinations; note Long includes small ~3-antenna clusters
 # with ~100 m internal baselines -- physical, kept in the sims, but they
 # must be FILTERED when computing b_min/LAS (see saUtil.filter_spurious_shorts).
+#
+# Adding a new subarray here is only step 1 of several (IMSIZE below, metadata
+# CSV, sensitivity donor, report ORDER + colour slots, ...) -- follow
+# docs/ops/ADDING_A_SUBARRAY.md in order, or a later step's omission can fail
+# silently (e.g. the 24 Sep 2026 blank-report bug, docs/worklog/spiral-plus.md).
 _SUBARRAYS = {
     "revF": {
         "core-inner": ["core-inner"],
