@@ -73,6 +73,9 @@ domain-concept explanations for the core terms.
 
 ## Repository layout
 
+- **Adding a subarray** (new component combination) to a campaign: follow
+  `docs/ops/ADDING_A_SUBARRAY.md` — a missed step there (e.g. report colour
+  slots) blanks charts without erroring.
 - `ngvla-configurations/` — antenna position `.cfg` files (CASA XYZ format: X Y Z diam name)
   for Rev C.01, D, E, and **F** (the target). Rev F files are under `Rev F/CASA Files/`
   (Core, Spiral, Main, MidSitesPreferred, Long, SBA). Subarrays are formed by combining these.
@@ -110,8 +113,9 @@ domain-concept explanations for the core terms.
 
 ## Environment & commands
 
-> **Campaign freeze (rule; FREEZE ACTIVE — 21 Sep 2026, spiral+5/+10 revF/track
-> sweep 3524014_0 running, collect 3524017 queued):** while any
+> **Campaign freeze (rule; no stage running — the 21 Sep 2026 spiral+5/+10
+> revF/track data was checked and committed 1 Oct 2026; the next stage is the
+> A17 polish refine in `docs/ACTION_ITEMS.md`):** while any
 > campaign stage is queued or running, do not edit `curvegen/`, `sa_select/`, or
 > `sa_select/data/*.csv` on `main`: each Slurm stage re-imports them from this
 > checkout when it starts.  Code work goes in a separate git worktree and

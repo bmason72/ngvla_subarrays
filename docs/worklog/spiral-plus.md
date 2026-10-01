@@ -263,3 +263,103 @@ unresolved refine defects; run the D14 acceptance check (diff
 every added line naming one of the four); inspect the four curves for the D15
 risk; regenerate `sa_select/data/ngect_subarray_data.json` (deliberately left
 stale, since the four had no data); rebuild reports; commit data and docs.
+
+### 2026-09-24 — report charts blank after the spiral+5/+10 harvest; fixed
+
+**Symptom.** The rebuilt release and internal reports showed the header and
+tiles but no charts: no eta-vs-resolution curves, no per-sample scatter plots,
+no heatmaps, PSF panel, tables or calculator.
+
+**Cause.** `curvegen/report_template.html` maps each subarray name to a colour
+variable in a hand-kept `SLOT` table.  The four new subarrays were added to
+`make_report.ORDER` but not to `SLOT`.  Most lookups fall back to grey, but the
+LAS-line code in `curveChart` did `SLOT[name].slice(3)` unguarded, threw a
+TypeError, and aborted `renderAll()` at `renderImagingChart`; every later
+render step never ran.  The payload itself was complete and valid.
+
+**Fix.** `SLOT` entries and `--s-*` colours for spiral+5, spiral+10,
+mid+spiral+5, mid+spiral+10 in all four theme blocks; the LAS line now uses a
+guarded `slotClass()` so a future missing entry cannot blank the page.  New
+`tests/test_report_slots.py` checks every `ORDER` name has a `SLOT` entry,
+every `SLOT` colour is defined in every theme block, and no bare
+`SLOT[name].` dereference remains.
+
+**Rebuilt.** `ngvla-curves-release.html` (57 MB) and `ngvla-curves.html`
+(28 MB), 24 Sep 17:02-17:04.  The broken release page is kept at
+`$SCRATCH/ngvla_report_backup/`.  `revF-track-curves.html` was not rebuilt.
+
+**Verified.** Headless render check
+(`/work2/10240/bmason72/stampede3/runjs_fast.py`, quickjs with a light DOM
+stub, one combo at a time): every `renderAll` step passes for all three
+release combos and all six internal-report combos; the backed-up broken page
+fails at `renderImagingChart` and `renderPsChart` with the `slice` TypeError,
+as diagnosed.
+
+**Suite:** 521 tests, 2 failures, 1 pre-existing skip.  Both failures come
+from the new S7 curve data (uncommitted `revf_curves.csv`), not the template:
+`test_export_ngect...dataless_offered_subarrays...` assumes some offered
+subarray still has no data (now none does -- test needs updating), and
+`test_baseline_ranking...core_spiral_mid_each_rank_first_under_efficient`
+now picks **spiral+5 over spiral** at spiral's own resolution.  The second is
+a real ranking change for bmason to judge in S7.  Nothing committed.
+
+### 2026-09-24 (later) — S7 checks 1-2; polish refine queued
+
+bmason did S7 parts 3-4 (curve inspection, report rebuild).  Parts 1-2, checked by the
+architect:
+
+- **S7.1:** sweep log `sweep_3524014_0.log`: each of the four has 180 + 16 points ok,
+  0 skipped, 0 beam-capped, 0 failed; no `REFINE FAILED`; collect log clean.  Refine ran
+  at the default 60/3.  spiral+5/+10 had 0 defects.  mid+spiral+5 and mid+spiral+10 still
+  had 1 defect in round 3; escalation classed them as bumps (3 and 4), with 0 confirmed
+  discontinuities and 0 high-penalty ridges.  Worst in-band imaging steps are 0.20 and 0.16,
+  under the 0.25 target.
+- **S7.2 (D14 acceptance):** `git diff` of `sa_select/data/revf_curves.csv`: 727 lines
+  added, 0 removed, all `sample_status=ok`, all naming the four (spiral+5 180,
+  spiral+10 180, mid+spiral+5 183, mid+spiral+10 184).  **Passes.**
+
+bmason sees a visible bump in at least one new imaging curve.  It is accepted for now,
+with a polish refine (200/8, the 15 Jul polish convention) restricted to the four queued
+as A17 in `docs/ACTION_ITEMS.md`.  After it lands: repeat the S7.2 diff (only the four's
+lines change), regenerate `ngect_subarray_data.json`, rebuild the reports, and run the
+render check.
+
+Also started 24 Sep: `docs/ops/ADDING_A_SUBARRAY.md` checklist, and report colours
+reassigned by `curvegen/assign_series_colors.py` (neighbours in natural-weight resolution
+get the most distinct colours).  See the entries that follow.
+
+### 2026-09-24 (evening) — add-a-subarray checklist; report colours reassigned
+
+- **Checklist:** `docs/ops/ADDING_A_SUBARRAY.md` has eight sections, from config through
+  the metadata CSVs, preflight, campaign, S7 harvest and report colours to the memo.  Pointers
+  to it are in `CLAUDE.md` (Repository layout), `docs/INDEX.md`, `docs/ops/RUN_CAMPAIGNS.md`
+  (at `--subarrays`), and comments above `config._SUBARRAYS` and `make_report.ORDER`.
+- **Colours:** new `curvegen/assign_series_colors.py` (numpy only) reads each subarray's
+  untapered natural-weight resolution from `revf_curves.csv`.  It assigns colours so pairs
+  within 0.3 dex get the largest CIEDE2000 separation, taking the worse of the two themes,
+  with a deuteranopia term, contrast >= 3:1 on page and surface backgrounds, and UI colours
+  reserved.  Output is deterministic; `--check` verifies the template matches.  The smallest
+  priority-pair dE rises from 6.7 (spiral+mid vs mid+spiral+5) to 17.3 (main vs core+mid,
+  which is not rendered).  Swatch figure: `docs/figures/series_colors.png`.  Known
+  weakness: five olive/mustard hues and a near-duplicate purple pair (core, long), all
+  >= 0.5 dex apart.  Reports rebuilt 18:14-18:15; render check passes for all 9 combos;
+  `test_report_slots` passes.
+
+### 2026-10-01 — S7 closed; data and report fix committed
+
+- **S7.2 re-checked by the architect.** The `revf_curves.csv` diff is still 727
+  lines added, 0 removed, all for the four.
+- **Export check.** `ngect_subarray_data.json` also changes existing subarrays'
+  splines (e.g. long's point-source eta_max goes from 3.52 to 7.06). That is
+  expected: the committed export dated from 10 Jul and predates the Aug-Sep
+  CSV commits. A fresh `python -m sa_select.export_ngect` run from the current
+  CSV is byte-identical to the working copy.
+- **bmason's decisions:**
+  - **D16:** no beam cap for spiral+10 (D15 stands).
+  - **D17:** spiral+5 outranking spiral under the efficient heuristic is
+    almost certainly valid.
+- **Deferred to A18:** updating the two tests the new data broke.
+- **Committed:** the report-chart fix, the colour reassignment and checklist,
+  then the S7 data and docs. The freeze is lifted, and A17 (polish refine) is
+  ready for bmason to launch.
+

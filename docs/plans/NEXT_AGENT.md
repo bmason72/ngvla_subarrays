@@ -1,6 +1,36 @@
-# NEXT_AGENT — start here (updated 21 Sep 2026)
+# NEXT_AGENT — start here (updated 1 Oct 2026)
 
-## RESUME HERE (21 Sep 2026) — spiral+5/+10 campaign RUNNING, freeze ACTIVE
+## RESUME HERE (1 Oct 2026) — spiral+5/+10 data and report fix committed; freeze lifted
+
+- S7 is complete. bmason reviewed the report. There is no beam cap for
+  spiral+10 (D16), and spiral+5 outranking spiral under the efficient
+  heuristic is accepted (D17).
+- The curve data, the regenerated `ngect_subarray_data.json` and the
+  report-chart/colour fix are committed.
+- The release-report security review is reconciled; see
+  `docs/ops/release-report-security-reconciliation.md`. Nothing blocks
+  publication, and the hardening is deferred.
+- Open:
+  - A17: the polish refine. bmason launches it; the freeze applies while it
+    runs.
+  - A18: two stale tests, deferred.
+- Details: `docs/worklog/spiral-plus.md` 1 Oct.
+
+## (superseded) RESUME HERE (24 Sep 2026) — campaign landed; report-chart fix uncommitted
+
+Collect 3524017 finished 21 Sep (exit 0).  Rebuilt reports had blank charts:
+missing `SLOT` colour entries for the four new subarrays made `curveChart`
+throw and abort `renderAll()`.  Fixed in `curvegen/report_template.html`
+(+ `tests/test_report_slots.py`), reports rebuilt 24 Sep, render verified with
+`/work2/10240/bmason72/stampede3/runjs_fast.py <html> [combo]`.  Nothing
+committed.  S7 parts 1-2 pass (architect) and parts 3-4 are done (bmason); data commit still
+open (A15).  Open: fix commit and two data-driven test failures (A16); polish refine of the
+four, command ready (A17).  In flight 24 Sep (sonnet workers): `docs/ops/ADDING_A_SUBARRAY.md`
+checklist + pointers; colour reassignment via `curvegen/assign_series_colors.py`.  If the
+session died mid-way, check `git status` and review their output before committing.
+Details: `docs/worklog/spiral-plus.md` 24 Sep.
+
+## (superseded) RESUME HERE (21 Sep 2026) — spiral+5/+10 campaign RUNNING, freeze ACTIVE
 
 **Do not edit `curvegen/`, `sa_select/` or `sa_select/data/*.csv` on `main`**
 until collect 3524017 has finished and been checked: each Slurm stage

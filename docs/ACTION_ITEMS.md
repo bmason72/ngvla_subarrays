@@ -11,7 +11,8 @@ open items at the top of each table.
 
 | # | Raised | Needs from bmason | Context |
 | --- | --- | --- | --- |
-| A15 | 21 Sep 2026 | **Campaign launched, freeze active.** prep 3523968 (done, seed beams clean) -> sweep 3524014_0 -> collect 3524017. Nothing needed from you until it lands; then review the four curves, especially whether spiral+10's high natural skirt argues for a beam cap after all (D15). | `docs/worklog/spiral-plus.md` 21 Sep; `docs/plans/spiral-plus-campaign-plan.md` S7 |
+| A18 | 1 Oct 2026 | Deferred (bmason 1 Oct): update the two tests the S7 data broke -- `test_export_ngect` dataless-offered test (no offered subarray lacks data now) and `test_baseline_ranking` efficient-ranking expectation (spiral+5 now outranks spiral; accepted, D17). Agent work once you say go. | `docs/worklog/spiral-plus.md` 1 Oct |
+| A17 | 24 Sep 2026 | **Polish refine of the four new subarrays** (bmason: imaging-curve bump). Workers are done editing `curvegen/` (24 Sep evening); S7 data committed 1 Oct, so ready to launch. Command: `bash /home1/10240/bmason72/Code/ngvla_subarrays/curvegen/submit_campaign.sh revF track --subarrays "spiral+5 spiral+10 mid+spiral+5 mid+spiral+10" --refine-budget 200 --refine-rounds 8 --time 24:00:00`. Freeze applies while it runs. | `docs/worklog/spiral-plus.md` 24 Sep |
 | A14 | 8 Sep 2026 | Possible later (not prioritised, bmason 8 Sep): more simulations to separate snapshot sparsity from bandwidth filling — the registered `revF/track/band4` MFS track run and/or a small mono-snapshot pilot at smaller imsize. | `docs/worklog/mfs-campaigns.md` 8 Sep; `docs/worklog/mfs-leverage-consult-2026-09-08.md` |
 | A12 | 7 Sep 2026 | Read the open questions in the curve-product design note and answer them before any refactor work is scheduled. | `docs/architecture/curve-product-design.md` "Open questions for bmason" |
 | A11 | 7 Sep 2026 | Decide whether to pursue more sweep parallelism (pylauncher) once this run's timing is known. Optional. | wishlist item 3; `docs/worklog/wishlist-consult-2026-09-07.md` |
@@ -30,6 +31,8 @@ open items at the top of each table.
 
 | # | Raised | Resolved | Decision |
 | --- | --- | --- | --- |
+| R14 | 24 Sep 2026 | 1 Oct 2026 | Report-chart fix, colour reassignment and add-a-subarray checklist committed (was A16); the two data-driven test failures moved to A18. |
+| R13 | 21 Sep 2026 | 1 Oct 2026 | S7 done (was A15): CSV diff insertions-only, report reviewed by bmason; no beam cap for spiral+10 (D16); spiral+5 outranking spiral under efficient accepted as valid (D17). Data committed, freeze lifted. |
 | R12 | 8 Sep 2026 | 8 Sep 2026 | merged 8 Sep, PSF export band-qualified, reports rebuilt. |
 | R11 | 7 Sep 2026 | 7 Sep 2026 | spiral+5/+10 antenna selection confirmed as built (D11): nearest core antenna in the tangent plane to each arm's tip, iterated inward. `docs/worklog/spiral-plus.md` |
 | R10 | 7 Sep 2026 | 7 Sep 2026 | 27-vs-54 channel confirmation pilot not needed (D10). |
