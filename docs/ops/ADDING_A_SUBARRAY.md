@@ -135,9 +135,16 @@ campaign_tasks.py groups` (no CASA) lists the new subarray correctly.
 
 ## 8. Docs / memo
 
-- Update the memo's subarray table/prose (`memo/ngvla_sa_selection.tex`,
-  ~line 156, ~line 827) with `n_ant`, `b_min`, `b_max`, native resolution,
-  any cap/donor/uvrange caveat. Recompile, check clean.
+- Memo `memo/ngvla_sa_selection.tex`, `tab:subarrays` (~line 150): add a row
+  with `N_ant`, `b_min`, `b_max` (from the built cfgs, as in step 3) and the
+  native beam (natural-weight, untapered row of
+  `sa_select/data/revf_curves.csv`). Missed for spiral+N in the 21 Sep harvest.
+- Update the "N offered" count in the table caption and in the scope sentence
+  (~line 58, "the eighteen offered ... subarrays"), plus any prose that lists
+  subarrays (~line 827) and cap/donor/uvrange caveats.
+- Regenerate `memo/figs/` (`make_figs.py` builds from `make_report.ORDER`) and
+  update the figure-caption counts (e.g. "14 curves").
+- Recompile the memo; check it is clean.
 - Append a dated entry to the relevant `docs/worklog/<feature>.md`, and if
   release scope changes, `docs/plans/PLAN-session-log.md` and
   `docs/ACTION_ITEMS.md`.

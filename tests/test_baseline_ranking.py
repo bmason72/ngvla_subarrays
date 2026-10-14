@@ -280,6 +280,15 @@ class TestBaselineRanking(unittest.TestCase):
                                      optimize="efficient"),
                     library=lib)
                 self.assertTrue(result.ranking_available)
-                self.assertEqual(result.best.subarray.name, name)
-                self.assertAlmostEqual(result.best.baseline_efficiency,
+                # spiral+5/+10 may outrank spiral (decision D17); core and
+                # mid must still rank first.  The named subarray must be
+                # feasible with its recorded efficiency.
+                allowed = {name}
+                if name == "spiral":
+                    allowed |= {"spiral+5", "spiral+10"}
+                self.assertIn(result.best.subarray.name, allowed)
+                own = [c for c in result.feasible
+                       if c.subarray.name == name]
+                self.assertEqual(len(own), 1)
+                self.assertAlmostEqual(own[0].baseline_efficiency,
                                        expected_eff, places=3)

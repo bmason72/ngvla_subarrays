@@ -13,12 +13,12 @@ on any path below to see its full history.
 | [../README.md](../README.md) | Project overview, layout, environment, commands | active |
 | [plans/PLAN.md](plans/PLAN.md) | Living plan core: task table, milestones, decisions and open questions, gotchas log | active |
 | [plans/baseline-ranking-plan.md](plans/baseline-ranking-plan.md) | Efficient/performance ranking contract, implementation scope, overlap assessment and validation | implemented and validated 10 Sep 2026; user review pending |
-| [plans/PLAN-session-log.md](plans/PLAN-session-log.md) | Dated session deltas and hand-off state, 15 Jul to 4 Sep 2026; new deltas append here (split from PLAN.md lines 483-988) | active |
+| [plans/PLAN-session-log.md](plans/PLAN-session-log.md) | Dated session deltas and hand-off state, 15 Jul to 14 Oct 2026; new deltas append here (split from PLAN.md lines 483-988) | active |
 | [plans/mfs-campaigns-detail.md](plans/mfs-campaigns-detail.md) | Long-form MFS broadband continuum campaign design and implementation status (split from PLAN.md lines 1083-1324) | active, in progress |
 | [plans/RELEASE_PLAN.md](plans/RELEASE_PLAN.md) | MVP release plan per WRAPUP: scope, T0-T6 task list, progress notes | active, status blocks stopped 18-19 Aug; see docs/worklog/mfs-campaigns.md for current state |
 | [plans/release-report-security-plan.md](plans/release-report-security-plan.md) | Publication gate for the public HTML report, plus the deferred security-hardening backlog in revised order | reconciled 1 Oct 2026; backlog deferred |
 | [plans/WRAPUP.md](plans/WRAPUP.md) | bmason's 17 Aug 2026 release scope and working guidelines; supersedes PLAN.md on conflicts | active, scope authority |
-| [plans/NEXT_AGENT.md](plans/NEXT_AGENT.md) | Hand-off sheet: where things stand, immediate queue, working agreements, sharp edges | active, last updated 6 Sep 2026 |
+| [plans/NEXT_AGENT.md](plans/NEXT_AGENT.md) | Hand-off sheet: where things stand, immediate queue, working agreements, sharp edges | active, last updated 14 Oct 2026 |
 | [plans/MFS_CAMPAIGN_PLAN.md](plans/MFS_CAMPAIGN_PLAN.md) | Summary plan for Ka-band MFS taperability campaigns: scope, assumptions, pilots, task sequence | active, implementation in progress |
 | [plans/mfs-imaging-pilot-spec.md](plans/mfs-imaging-pilot-spec.md) | Worker spec for the Band-4 imaging pilot launcher, points generator and nchan-convergence compare (built 5 Sep 2026) | completed, reference |
 | [plans/mfs-v1-replay-spec.md](plans/mfs-v1-replay-spec.md) | Worker spec for the MFS-2d V1 retrospective replay harness (built 5 Sep 2026; gate result in the 5 Sep session delta; investigation findings in `curvegen/reports/v1_replay/INVESTIGATION.md`) | completed, reference |

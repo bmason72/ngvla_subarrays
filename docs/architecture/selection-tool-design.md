@@ -112,6 +112,8 @@ integration time to hit the sensitivity goal, then rank by the chosen objective.
   eta measurement) and **adding a PSF-skirt measurement** (the missing "sculpting" piece).
 
 ### Rev F subarray set list (DECIDED for v1)
+> Historical table. The offered set is now `tab:subarrays` in `memo/ngvla_sa_selection.tex` and `sa_select/data/subarrays.csv`.
+
 **v1 scope = all 7 non-empty subsets of {Core, Spiral, Mid}.** SBA and Long are **deferred**
 (we will come back for them; they may surface relevant issues — e.g. Long's spurious short
 baselines, SBA's no-taper/D=6m handling).

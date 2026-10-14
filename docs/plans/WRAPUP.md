@@ -15,7 +15,7 @@ and may in particular apply a narrower scope of activities in some respects.
 
 2- refine the web page a little.
     -make imaging curves section "Omitted/Intentionally blank" for campaigns i specified to skip them.
-    -remove the following caveat:  core+mid is omitted from this report — its two-component beam needs sculpt targets anchored to the higher-resolution component (the v1 sweep found false minima there). The color slot is reserved; curves can drop in without re-mapping the others.
+    -[done; caveat no longer in curvegen/, checked 14 Oct 2026] remove the following caveat:  core+mid is omitted from this report — its two-component beam needs sculpt targets anchored to the higher-resolution component (the v1 sweep found false minima there). The color slot is reserved; curves can drop in without re-mapping the others.
 
 3- if we have the data products on hand for it, add PSF cuts to the 
     web page, as previously discussed. if it involves more sim runs

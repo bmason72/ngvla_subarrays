@@ -2,8 +2,9 @@
 
 Spec: `docs/plans/spiral-plus-subarrays-spec.md`. Worktree
 `/work2/10240/bmason72/stampede3/ngvla_wt_spiral`, branch `feature/spiral-plus`.
-Not merged to `main` yet (per spec, wait for the running campaign's collect
-stage to finish and be checked, since it reads the subarray metadata CSVs).
+Merged to `main` 21 Sep 2026 (D13); S7 curves committed 1 Oct (001dadc).
+Status as of 14 Oct 2026: A17 polish refine ready for bmason to launch; A18 test
+fixes done (suite 521 OK).  The "Current status" block below is the 7-21 Sep build state.
 
 ## Current status
 

@@ -709,3 +709,54 @@ report review by bmason remains open (A3). Docs updated: `docs/ACTION_ITEMS.md`,
 `docs/ops/RUN_CAMPAIGNS.md`, `docs/plans/NEXT_AGENT.md`,
 `docs/plans/MFS_CAMPAIGN_PLAN.md`, `docs/worklog/mfs-campaigns.md`,
 `docs/architecture/PSF_DIAGNOSTICS.md`, `CLAUDE.md`, `memo/ngvla_sa_selection.tex`.
+
+**SESSION DELTA (21 Sep 2026 — spiral+5/+10 offered; campaign launched).**
+`feature/spiral-plus` merged (a49eaaa, 45d1782; S0 removed the two MFS band-4
+CSV rows that would have hit a `KeyError`, 644467f). Commit 892da6c: spiral+5,
+spiral+10, mid+spiral+5, mid+spiral+10 defined with IMSIZE entries,
+`_DONOR_N_ANT` anchors, four rows in `sa_select/data/subarrays.csv`, report
+`ORDER` slots, regenerated `baseline_geometry.json.gz`; `NGVLA_SUBARRAYS`
+subset flag (`--subarrays`) plus fail-closed preflight (the first version
+failed open when the value was lost); `export_ngect` skips offered-but-
+unmeasured subarrays. Decisions D11-D15 (plan:
+`docs/plans/spiral-plus-campaign-plan.md`). bmason launched prep 3523968,
+sweep 3524014_0, collect 3524017, restricted to the four; freeze active
+(f1a80c1). Prep gate: seed beams sit just coarser than their references;
+spiral+10 natural skirt 0.126 exceeds the 0.10 imaging threshold (bears on
+D15). Details: `docs/worklog/spiral-plus.md` 21 Sep.
+
+**SESSION DELTA (24 Sep 2026 — collect landed; report charts fixed).**
+Collect finished 21 Sep, exit 0. Rebuilt reports had blank charts: the four
+new subarrays had no `SLOT` colour entry and `curveChart` threw on
+`SLOT[name].slice(3)`. Fixed in `report_template.html` (guarded `slotClass()`),
+new `tests/test_report_slots.py`. S7.1/S7.2 checked: 0 failed/skipped points,
+`revf_curves.csv` diff 727 lines added, 0 removed, all for the four. Report
+bump in at least one new imaging curve accepted; polish refine (200/8) queued
+as A17. `docs/ops/ADDING_A_SUBARRAY.md` written; report colours reassigned by
+`curvegen/assign_series_colors.py`. Two data-driven test failures (dataless
+export test; ranking test where spiral+5 now outranks spiral) carried to A18.
+99cfc90 adds `AGENTS.md`. Details: `docs/worklog/spiral-plus.md` 24 Sep.
+
+**SESSION DELTA (1 Oct 2026 — S7 closed; data committed).** Commits c313aec
+(release-report security reviews reconciled; not-for-network warnings),
+9dac5d0 (security comment dropped from the checksum-pinned sensitivity
+calculator), 6902121 (report-chart fix, colour reassignment, add-a-subarray
+checklist), 001dadc (spiral+5/+10 and mid+spiral+5/+10 revF/track curves and
+regenerated `ngect_subarray_data.json`). The export also moves existing
+subarrays' splines (e.g. long point-source eta_max 3.52 to 7.06) because the
+committed export dated from 10 Jul; a fresh export is byte-identical to the
+working copy. bmason: D16 no beam cap for spiral+10; D17 spiral+5 outranking
+spiral under the efficient heuristic is accepted. Freeze lifted. Open: A17
+polish refine, A18 stale tests.
+
+**SESSION DELTA (14 Oct 2026 — memo table; A17/A18).** Commit 8d002e9: memo
+`tab:subarrays` lists all 18 offered subarrays (spiral+5/+10 and
+mid+spiral+5/+10 added; N_ant, b_min, b_max, native beam checked against the
+cfgs and `revf_curves.csv`). `memo/figs/taperability.pdf` still shows 14
+curves; regenerate (`make_figs.py`). A18 done: both stale tests
+updated, suite 521 OK (1 skip). A17 polish-refine command handed to bmason to launch. PSF-range
+note: the 19 Aug "release page stale for PSF range" is closed as a decision,
+not as data: bmason ruled 4 Sep that pre-18-Aug 3-FWHM captures stay as is
+(`docs/archive/plans/PSF_REPORT_FIX_PLAN.md`), and reports were rebuilt 8 Sep
+(R12). No doc records whether backfills 3418623_0, 3418624_2, 3421939_4
+drained.

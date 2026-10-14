@@ -31,32 +31,34 @@ class TestNgectExport(unittest.TestCase):
         cls.lib = CurveLibrary()
         with open(cls.out_path) as handle:
             cls.data = json.load(handle)
-        # Names offered in subarrays.csv (the metadata/offered set) with zero
-        # tabulated curve samples: legitimately skipped by build_export, per
-        # docs/plans/spiral-plus-campaign-plan.md (offered before their
-        # campaign sweep has run).  Recomputed from the library rather than
-        # hardcoded so this test tracks reality as the campaign fills in.
-        cls.dataless_names = {
-            name for name in cls.lib.names() if not cls.lib.samples.get(name)
-        }
+        # Offered subarrays with curve data (those build_export keeps).
+        # Recomputed from the library so this tracks the campaign data.
         cls.measured_names = [
-            name for name in cls.lib.names() if name not in cls.dataless_names
+            name for name in cls.lib.names() if cls.lib.samples.get(name)
         ]
-
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
     def test_dataless_offered_subarrays_are_skipped_and_recorded(self):
-        # Sanity: this repo state (docs/plans/spiral-plus-campaign-plan.md
-        # S1) actually exercises the skip path -- spiral+5/+10 and
-        # mid+spiral+5/+10 are offered but not yet measured.
-        self.assertTrue(self.dataless_names)
-        for name in self.dataless_names:
-            with self.subTest(subarray=name):
-                self.assertNotIn(name, self.data)
-        meta = self.data["_meta"]
-        self.assertEqual(set(meta["skipped_subarrays"]), self.dataless_names)
+        # Offered subarrays with zero tabulated curve samples are skipped by
+        # build_export (offered before their campaign sweep has run).  The
+        # packaged data may have none right now, so build a fixture: a real
+        # measured subarray plus a second offered subarray with its samples
+        # removed.  Independent of campaign state.
+        dataless = "spiral"
+        self.assertIn(dataless, self.lib.subarrays)
+        lib = CurveLibrary.from_tables(
+            subarrays={"core": self.lib.subarrays["core"],
+                       dataless: self.lib.subarrays[dataless]},
+            samples={"core": self.lib.samples["core"], dataless: []},
+        )
+        self.assertFalse(lib.samples.get(dataless))
+        data, _ = export_ngect.build_export(lib)
+        self.assertNotIn(dataless, data)
+        self.assertIn("core", data)
+        meta = data["_meta"]
+        self.assertEqual(meta["skipped_subarrays"], [dataless])
         self.assertIn("skipped_subarrays_reason", meta)
 
     def test_meta_skipped_subarrays_empty_when_nothing_skipped(self):

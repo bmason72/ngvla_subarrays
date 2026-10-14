@@ -1,4 +1,11 @@
-# NEXT_AGENT — start here (updated 1 Oct 2026)
+# NEXT_AGENT — start here (updated 14 Oct 2026)
+
+**State, 14 Oct 2026:** S7 is closed. A17 (polish refine of the four new
+subarrays) is ready; bmason launches it, and the campaign freeze applies while
+it runs. A18 (two stale tests) is done. The memo `tab:subarrays` lists
+all 18 offered subarrays (8d002e9); `memo/figs/taperability.pdf` still shows 14
+curves. T6 (final memo pass, release commit and tag) is open. Queue:
+`docs/ACTION_ITEMS.md`. Everything below the 1 Oct section is history.
 
 ## RESUME HERE (1 Oct 2026) — spiral+5/+10 data and report fix committed; freeze lifted
 
@@ -13,7 +20,7 @@
 - Open:
   - A17: the polish refine. bmason launches it; the freeze applies while it
     runs.
-  - A18: two stale tests, deferred.
+  - A18: done 14 Oct (R15).
 - Details: `docs/worklog/spiral-plus.md` 1 Oct.
 
 ## (superseded) RESUME HERE (24 Sep 2026) — campaign landed; report-chart fix uncommitted
@@ -60,7 +67,7 @@ Hand-off sheet for whoever (human or agent) picks this up.  Read order:
 first) → `docs/ops/RUN_CAMPAIGNS.md` → `docs/ops/casaLocation.md` → `docs/worklog/`
 for the rolling status of any feature currently under active development.
 
-## START HERE (8 Sep 2026) — MFS snapshot production run COMPLETE, harvested
+## (superseded by the 1 Oct 2026 section above) START HERE (8 Sep 2026) — MFS snapshot production run COMPLETE, harvested
 
 Anything that needs bmason (decision, review, launch, manual step) is listed in
 `docs/ACTION_ITEMS.md`; add rows there, not here.
@@ -92,7 +99,7 @@ still applies whenever a stage IS queued or running.
   the robust-axis behaviour) and A14 (possible-later follow-up sims, not
   prioritised).
 
-## Pending merges (built 7 Sep 2026 in $WORK worktrees; merge AFTER collect 3475089 is checked)
+## (superseded; spiral-plus merged 21 Sep, see worklog) Pending merges (built 7 Sep 2026 in $WORK worktrees; merge AFTER collect 3475089 is checked)
 
 Collect 3475089 checked and the campaign data harvested 8 Sep 2026 (see
 START HERE above).  `fix/psf-export-band` (commit 7016330) merged to main
@@ -113,7 +120,7 @@ in whichever order the two land.  Docs-only items
 landed directly on main: glossary + audit fixes (5e18e3d), curve-product design note
 (263bd2e).
 
-## Where things stand (5 Sep 2026) — MFS workstream
+## (superseded, historical) Where things stand (5 Sep 2026) — MFS workstream
 
 Rolling status now lives in `docs/worklog/mfs-campaigns.md`; this section is
 a snapshot.
@@ -143,7 +150,7 @@ a snapshot.
   timing benchmark for now. See `docs/worklog/mfs-campaigns.md` for the
   reasoning and what was learned.
 
-## Decisions for bmason (5 Sep, updated 6 Sep)
+## (superseded; decisions now in docs/ACTION_ITEMS.md) Decisions for bmason (5 Sep, updated 6 Sep)
 
 1. V1 gate: **DECIDED 6 Sep (D3)** — moot; the adaptive sampler is parked
    for v1, so the V1 replay gate does not block production. Investigation
@@ -171,7 +178,7 @@ Open questions (bmason, 6 Sep 2026):
    stay as per-combo CSVs and reports for now.
 7. When to make the milestone commit of the MFS code.
 
-## Immediate queue (in order)
+## (superseded 8 Sep 2026) Immediate queue (in order)
 
 1. Not needed (bmason, 7 Sep): the 27-vs-54 snapshot confirmation run
    (D10) will not be run.
@@ -183,7 +190,9 @@ Open questions (bmason, 6 Sep 2026):
 4. bmason launches the snapshot full-grid wave.
 5. Milestone commit of the MFS code + specs once bmason has reviewed.
 
-## Where things stand (19 Aug 2026) — mono release (historical)
+## (historical, 19 Aug 2026) Where things stand — mono release
+
+> Superseded: the PSF-range concern below was closed by bmason's 4 Sep decision (legacy 3-FWHM captures stay; see PLAN-session-log 14 Oct entry).
 
 - **Wave 3 is IN FLIGHT — do not trust the current release page's PSF
   range.**  Retrofits 3418621_{0,2} completed 19 Aug exit 0; the two
@@ -216,7 +225,7 @@ Open questions (bmason, 6 Sep 2026):
   (ptsrc only).  Snapshots are not released.  RELEASE_PLAN T0-T5 DONE;
   T6 (docs + memo) in progress.
 
-## Immediate queue (in order; see docs/plans/RELEASE_PLAN.md for detail)
+## (superseded 14 Oct 2026; 19 Aug queue, item 1 closed 4-8 Sep, 2-3 are T6) Immediate queue (in order; see docs/plans/RELEASE_PLAN.md for detail)
 
 1. **Wait for the backfills to drain** (3418623_0, 3418624_2,
    3421939_4),
