@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.15)  8 SEP 2026 08:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.1.15)  14 OCT 2026 12:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -378,64 +378,44 @@ uper-ts1.enc}]
 [6]
 
 [7]
-
-[8]
-<figs/taperability.pdf, id=168, 558.95703pt x 342.20848pt>
+<figs/taperability.pdf, id=156, 558.95703pt x 342.20848pt>
 File: figs/taperability.pdf Graphic file (type pdf)
 <use figs/taperability.pdf>
-Package pdftex.def Info: figs/taperability.pdf  used on input line 391.
+Package pdftex.def Info: figs/taperability.pdf  used on input line 399.
 (pdftex.def)             Requested size: 360.0pt x 220.40685pt.
-<figs/imaging.pdf, id=171, 558.95703pt x 356.15659pt>
+<figs/imaging.pdf, id=159, 558.95703pt x 356.15659pt>
 File: figs/imaging.pdf Graphic file (type pdf)
 <use figs/imaging.pdf>
-Package pdftex.def Info: figs/imaging.pdf  used on input line 406.
+Package pdftex.def Info: figs/imaging.pdf  used on input line 414.
 (pdftex.def)             Requested size: 360.0pt x 229.39044pt.
 
+
+[8]
 
 [9 <./figs/taperability.pdf>]
 
 [10 <./figs/imaging.pdf>]
-
-[11]
-<figs/heatmap.pdf, id=355, 512.08685pt x 332.46594pt>
+<figs/heatmap.pdf, id=342, 512.08685pt x 332.46594pt>
 File: figs/heatmap.pdf Graphic file (type pdf)
 <use figs/heatmap.pdf>
-Package pdftex.def Info: figs/heatmap.pdf  used on input line 528.
+Package pdftex.def Info: figs/heatmap.pdf  used on input line 536.
 (pdftex.def)             Requested size: 341.9989pt x 222.04587pt.
 
 
-[12]
+[11]
 
-[13 <./figs/heatmap.pdf>]
+[12 <./figs/heatmap.pdf>]
+
+[13]
 
 [14]
-Underfull \hbox (badness 1400) in paragraph at lines 665--667
+Underfull \hbox (badness 1400) in paragraph at lines 673--675
 []\OT1/cmr/m/n/10 One row per mea-sured, skipped,
  []
 
 
-Underfull \hbox (badness 3635) in paragraph at lines 665--667
+Underfull \hbox (badness 3635) in paragraph at lines 673--675
 \OT1/cmr/m/n/10 default cam-paigns use \OT1/cmtt/m/n/10 results-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 667--667
-[]\OT1/cmtt/m/n/10 sa[]select/data/
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 668--668
-[]\OT1/cmr/m/n/10 Campaign
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 670--670
-[]\OT1/cmtt/m/n/10 sa[]select/data/
- []
-
-
-Underfull \hbox (badness 1852) in paragraph at lines 672--675
-\OT1/cmr/m/n/10 paigns col-lect to their reg-is-tered
  []
 
 
@@ -445,66 +425,88 @@ Underfull \hbox (badness 10000) in paragraph at lines 675--675
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 676--676
+[]\OT1/cmr/m/n/10 Campaign
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 678--678
+[]\OT1/cmtt/m/n/10 sa[]select/data/
+ []
+
+
+Underfull \hbox (badness 1852) in paragraph at lines 680--683
+\OT1/cmr/m/n/10 paigns col-lect to their reg-is-tered
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 683--683
+[]\OT1/cmtt/m/n/10 sa[]select/data/
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 684--684
 []\OT1/cmr/m/n/10 Subarray
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 677--679
+Underfull \hbox (badness 10000) in paragraph at lines 685--687
 []\OT1/cmr/m/n/10 Names, com-po-nents, an-tenna
  []
 
 
-
-[15]
-Overfull \hbox (2.60631pt too wide) in paragraph at lines 696--696
+Overfull \hbox (2.60631pt too wide) in paragraph at lines 704--704
 []\OT1/cmtt/m/n/10 resolution[]arcsec[]30ghz| 
  []
 
 
-Underfull \hbox (badness 5592) in paragraph at lines 702--703
+Underfull \hbox (badness 5592) in paragraph at lines 710--711
 []\OT1/cmr/m/n/10 Simulation/reference fre-quency, cur-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 704--705
+Underfull \hbox (badness 10000) in paragraph at lines 712--713
 []\OT1/cmr/m/n/10 Free-form caveat, in-clud-ing
  []
 
 
-Overfull \hbox (13.6647pt too wide) in paragraph at lines 730--730
+Overfull \hbox (13.6647pt too wide) in paragraph at lines 738--738
 []\OT1/cmtt/m/n/10.95 bash curvegen/submit_campaign.sh <rev> <sim_mode> --time 
 47:00:00[] 
  []
 
 
 
-[16]
-
-[17]
-Underfull \hbox (badness 10000) in paragraph at lines 800--805
+[15]
+Underfull \hbox (badness 10000) in paragraph at lines 808--813
 \OT1/cmtt/m/n/10.95 sensitivity[]unit, las, imaging, beam[]margin, skirt[]thres
 hold,
  []
 
 
 
-[18]
-Underfull \hbox (badness 1571) in paragraph at lines 826--838
+[16]
+Underfull \hbox (badness 1571) in paragraph at lines 834--846
 \OT1/cmr/m/n/10.95 spi-ral+mid+long, main+long, and the three outer-core com-bi
 -na-tions
  []
 
 
-Underfull \hbox (badness 2846) in paragraph at lines 826--838
+Underfull \hbox (badness 2846) in paragraph at lines 834--846
 \OT1/cmr/m/n/10.95 spiral+core-outer, mid+spiral+core-outer, and long+mid+spira
 l+core-
  []
 
 
 
+[17]
+
+[18]
+
 [19]
 
-[20] (./ngvla_sa_selection.aux)
+[20]
+
+[21] (./ngvla_sa_selection.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 1
 L3 programming layer <2024-12-25>
@@ -513,13 +515,13 @@ Package rerunfilecheck Info: File `ngvla_sa_selection.out' has not changed.
 (rerunfilecheck)             Checksum: 9509E80F58EDFD7B5BF2B0D6AA38400A;3569.
  ) 
 Here is how much of TeX's memory you used:
- 9452 strings out of 473207
- 147161 string characters out of 5710030
- 556194 words of memory out of 5000000
+ 9453 strings out of 473207
+ 147168 string characters out of 5710030
+ 565195 words of memory out of 5000000
  32523 multiletter control sequences out of 15000+600000
  568461 words of font info for 70 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,798b,469s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,798b,564s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </scratch/projects/tacc/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/c
 m/cmbx10.pfb></scratch/projects/tacc/texlive/2025/texmf-dist/fonts/type1/public
 /amsfonts/cm/cmbx12.pfb></scratch/projects/tacc/texlive/2025/texmf-dist/fonts/t
@@ -545,10 +547,10 @@ ic/amsfonts/cm/cmti10.pfb></scratch/projects/tacc/texlive/2025/texmf-dist/fonts
 -dist/fonts/type1/public/cm-super/sfrm1000.pfb></scratch/projects/tacc/texlive/
 2025/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></scratch/projects/tac
 c/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on ngvla_sa_selection.pdf (20 pages, 386003 bytes).
+Output written on ngvla_sa_selection.pdf (21 pages, 387271 bytes).
 PDF statistics:
- 595 PDF objects out of 1000 (max. 8388607)
- 344 compressed objects within 4 object streams
- 69 named destinations out of 1000 (max. 500000)
+ 599 PDF objects out of 1000 (max. 8388607)
+ 347 compressed objects within 4 object streams
+ 70 named destinations out of 1000 (max. 500000)
  168 words of extra memory for PDF output out of 10000 (max. 10000000)
 

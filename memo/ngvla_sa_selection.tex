@@ -55,7 +55,7 @@ antenna hours, and exclusion reasons.  By default it ranks candidates by
 antenna hours, consistent with EOP accounting; an integration-time
 ranking is also available.
 
-The Rev F scope is the fourteen offered 18-m subarrays of
+The Rev F scope is the eighteen offered 18-m subarrays of
 Table~\ref{tab:subarrays}, which include subarrays from Memo 121
 \cite{memo121}; Appendix~\ref{sec:history} records how the offered set
 evolved.  Long's spurious short baselines are removed by a uv-range filter
@@ -136,7 +136,7 @@ in \S\ref{sec:limitations}.
 \begin{table}[tb]
 \centering
 \small
-\caption{The fourteen offered Rev F subarrays.  Baselines are physical
+\caption{The eighteen offered Rev F subarrays.  Baselines are physical
 3-D separations from the Rev F configuration files; for the uv-filtered
 long-baseline subarrays (\S\ref{sec:uvfilter}), $b_{\min}$ is the shortest
 baseline surviving the 178 m spurious-shorts cut.  Native beam is the
@@ -165,12 +165,20 @@ main+long$^{\ddagger}$ & 244 & 36.67 & 8685535.16 & 0.00304114 \\
 spiral+core-outer & 111 & 179.00 & 39270.01 & 0.132851 \\
 mid+spiral+core-outer & 157 & 179.00 & 1272904.19 & 0.0173230 \\
 long+mid+spiral+core-outer & 187 & 179.00 & 8685535.16 & 0.00257086 \\
+spiral+5$^{\S}$ & 59 & 403.86 & 39270.01 & 0.0803075 \\
+spiral+10$^{\S}$ & 64 & 287.52 & 39270.01 & 0.0844980 \\
+mid+spiral+5$^{\S}$ & 105 & 403.86 & 1272904.19 & 0.0121855 \\
+mid+spiral+10$^{\S}$ & 110 & 287.52 & 1272904.19 & 0.0130579 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \small $^{\ddagger}$main+long is not uv-filtered (the core's legitimate
 $\sim$42 m baselines lie below any useful cut), so its $b_{\min}$ is raw and
 its LAS is likely overstated; see \S\ref{sec:limitations}.
+\par\smallskip
+\small $^{\S}$spiral+$N$ is the spiral plus $N$ core antennas ($N=5$ or 10): one
+antenna per spiral arm for $N=5$, two per arm for $N=10$.  Each pick is the
+unselected core antenna nearest the arm's current tip, in the tangent plane.
 \end{table}
 
 \section{Curve generation: offline}
