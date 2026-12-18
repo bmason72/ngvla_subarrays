@@ -760,3 +760,10 @@ not as data: bmason ruled 4 Sep that pre-18-Aug 3-FWHM captures stay as is
 (`docs/archive/plans/PSF_REPORT_FIX_PLAN.md`), and reports were rebuilt 8 Sep
 (R12). No doc records whether backfills 3418623_0, 3418624_2, 3421939_4
 drained.
+
+**SESSION DELTA (22 Oct 2026 — PHP check).** Asked whether the HTML reports
+are exposed to a recent PHP vulnerability: they are not. No PHP files or
+server-side code anywhere in the repo; reports are static, self-contained HTML
+opened via `file://` with no external `<script src>`. The "php" grep hits in
+`curvegen/reports/ngvla-curves-release*.html` are base64 image data. No
+change needed; a PHP issue would only matter for whatever server hosts them.
