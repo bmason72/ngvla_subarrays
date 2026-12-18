@@ -70,10 +70,11 @@ splines, subarray configs, `subarray_data.json`) vs `curvegen/` +
 
 - N_ant agree everywhere they overlap; **includes spiral-only** (the Wrobel ECT
   issue) and long/SBA/outerCore combos; **does not include core+mid** (ours-only).
-- His b_min/b_max are **projected uv baselines at mid-track** (see
-  `mstroh/simple-las/calculate_las.py`), ours are physical 3D `.cfg` distances —
-  systematically shorter than ours (e.g. core 23.8/3773 m vs 42.2/4272 m).
-  Decide which definition LAS plumbing should use before mixing tables.
+- His b_min/b_max are systematically shorter than our 3-D `.cfg` distances
+  (e.g. core 23.8/3773 m vs 42.2/4272 m).  An earlier note here called them
+  "projected uv baselines at mid-track" (from `calculate_las.py`), but that
+  script is not in the delivered package, and the claim does not reproduce:
+  see "Baseline-length conventions" below.
 - The calculator still has the placeholder `eta_w = log10(...)` bug
   (`ngVLA_sensitivity_calculator.py` ~line 308) — his splines are loaded but
   never evaluated. Our `sa_select/sensitivity.py` bypasses this by design.
@@ -86,3 +87,35 @@ splines, subarray configs, `subarray_data.json`) vs `curvegen/` +
   missing raw tabulations in the delivery.
 - **Keep ours**: eta normalization to a true natural point; skirt/sculpting;
   physical-baseline subarray table; beam-cap treatment of heterogeneous SAs.
+
+## Baseline-length conventions (checked 18 Dec 2026)
+
+Simulation geometry, both pipelines: dec +24, HA -2h..+2h, CASA `NGVLA`
+observatory (lat 34.08 N), 8 deg elevation limit (never reached).  Elevation at
+the array centre is 79.9 deg at transit and 62.0 deg at ±2 h; individual Long
+antennas span 15.6-85.8 deg.  Snapshot campaigns are one 60 s dump at HA 0.
+
+Core and spiral shortest baselines (Rev F, Stroh's own `.cfg` files):
+
+| | 3-D \|B\| (ours) | projected, HA 0 | projected minimum over ±2 h | Stroh `subarray_data.json` |
+|---|---|---|---|---|
+| core | 42.15 m | 41.47 m | 37.29 m | 23.77 m |
+| spiral | 811.4 m | 804.4 m | 719.5 m | 511.6 m |
+
+Stroh's values are shorter than any projected baseline in his own track, so
+neither "projected at mid-track" nor "minimum over the track" explains them;
+how they were derived is unknown without `calculate_las.py`.
+
+3-D versus top-down 2-D (local tangent plane) for Rev F: b_min and b_max agree
+to <0.01% for core, spiral and mid; Long differs (b_max 8685.5 vs 8649.1 km;
+raw b_min 36.7 vs 34.1 m).  Memo 121 Table 1 ("physical (unprojected)") matches
+3-D on Long (8685.6 km; within-station 36.4 m vs Rev D 3-D 36.42 m, 2-D
+34.05 m).  bmason's decision (18 Dec 2026): follow the official Rev F
+configuration document (ACTION_ITEMS A20).
+
+Memo 67 calibrated LAS = 0.85 lambda/b_min (core) and 0.58 (SBA) against the
+*projected* b_min of the simulated data (SBA 11 m snapshot, 9.2 m track; core
+30.5 m vs the 38 m mechanical minimum).  We apply 0.80 to geometric b_min, so
+our core LAS is about 12% smaller than a memo-67-consistent value at dec +24
+(conservative, but a definitional mismatch).  Open (A20).
+

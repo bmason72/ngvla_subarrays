@@ -1,11 +1,15 @@
-# NEXT_AGENT — start here (updated 14 Oct 2026)
+# NEXT_AGENT — start here (updated 18 Dec 2026)
 
-**State, 14 Oct 2026:** S7 is closed. A17 (polish refine of the four new
-subarrays) is ready; bmason launches it, and the campaign freeze applies while
-it runs. A18 (two stale tests) is done. The memo `tab:subarrays` lists
-all 18 offered subarrays (8d002e9); `memo/figs/taperability.pdf` still shows 14
-curves. T6 (final memo pass, release commit and tag) is open. Queue:
-`docs/ACTION_ITEMS.md`. Everything below the 1 Oct section is history.
+**State, 18 Dec 2026:** **A17 (polish refine of the four new subarrays) is
+running; the campaign freeze is active**: code work goes in a worktree.  After
+its collect: pull on TACC first, then regenerate the Rev F ngECT JSON
+(`python3 -m sa_select.export_ngect`) and commit.  ngECT JSON now exists for
+Rev F/D/C 4 h track (97ab547; `docs/architecture/ngect-json-schema.md`).  New
+open items A20 (b_min convention: official Rev F config document), A21
+(questions for Stroh on the ngECT loader; Rev C long spline gap), A22 (download
+button).  T6 (final memo pass, release commit and tag) is open;
+`memo/figs/taperability.pdf` still shows 14 curves.  Queue:
+`docs/ACTION_ITEMS.md`.  Everything below the 1 Oct section is history.
 
 ## RESUME HERE (1 Oct 2026) — spiral+5/+10 data and report fix committed; freeze lifted
 

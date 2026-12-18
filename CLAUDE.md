@@ -113,9 +113,9 @@ domain-concept explanations for the core terms.
 
 ## Environment & commands
 
-> **Campaign freeze (rule; no stage running — the 21 Sep 2026 spiral+5/+10
-> revF/track data was checked and committed 1 Oct 2026; the next stage is the
-> A17 polish refine in `docs/ACTION_ITEMS.md`):** while any
+> **Campaign freeze (rule; FREEZE ACTIVE — A17 polish refine of spiral+5/+10
+> and mid+spiral+5/+10, revF/track, launched by bmason 18 Dec 2026; see
+> `docs/ACTION_ITEMS.md` A17):** while any
 > campaign stage is queued or running, do not edit `curvegen/`, `sa_select/`, or
 > `sa_select/data/*.csv` on `main`: each Slurm stage re-imports them from this
 > checkout when it starts.  Code work goes in a separate git worktree and
@@ -137,6 +137,11 @@ domain-concept explanations for the core terms.
 - *(Historical, macOS era:)* CASA was at `/Applications/CASA.app`
   (`/Applications/CASA.app/Contents/MacOS/python3` has the scientific stack) — still valid
   when working on a Mac.  **`.venv/`** is a bare pip-only venv; prefer CASA's Python.
+- **Agent container (Docker, aarch64):** use the shared venv `~/venv/bin/python`
+  (numpy/scipy/matplotlib/pytest; see `~/venvs/README.md`), not the system
+  `python3`, whose user-site numpy is a broken x86 build.  Run tests with
+  `TZ=America/Chicago`; `quickjs` is unavailable, so
+  `tests/test_report_baseline_ranking.py` can't import there.
 - **Sensitivity calculator CLI:** `cd ngvla-sensitivity-calculator && ./ngVLA_sensitivity_calculator.py <subarray> <freq_GHz> <theta_arcsec> [--t_obs H] [--delta_v] [-v]`.
 - **`pdftotxt`** is available if another PDF needs converting. **Do not read a PDF when the
   `.txt` already exists** — only open a PDF for figures or badly-formatted tables.

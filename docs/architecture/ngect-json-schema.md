@@ -89,3 +89,31 @@ python3 -m sa_select.export_ngect --rev revD    # one campaign
 
 Add `--qa-dir DIR` for per-subarray QA plots.  Regenerate the Rev F file after
 the A17 polish-refine campaign lands (and whenever curve data changes).
+
+## Open questions (ACTION_ITEMS A21)
+
+- Extra fields are ignored by ordinary JSON readers (Python `json`, JS
+  `JSON.parse`, code that reads `entry['b_min']`).  They break strict
+  validators, `Dataclass(**entry)`, and code that iterates the top-level keys
+  as subarray names (it would list `_meta`).  The production ngECT loader isn't
+  in this repo; if any of these apply, ship the `--legacy-only` files.
+- Beam convention: if ngECT compares a user resolution against the spline axis
+  assuming Stroh's quadrature-sum theta, our curves shift by about 0.15 dex.
+- Rev C `long`: the point-source spline's domain starts at 2.2 mas, but the
+  natural beam is 0.28 mas (dropped span 0.26-1.45 mas).  A reader that ignores
+  `domain_log10_theta_mas` extrapolates there.
+
+## Proposed: download button (ACTION_ITEMS A22)
+
+The web calculator's point-source and imaging s0 = 0.10 curves are the same
+`Envelope.curve(grid_dex=0.01, max_res=cap)` points these splines are fitted
+to (`curvegen/make_report.build_curve` and `build_export_curve`).  The natural
+implementation: `make_report` calls the exporter per release campaign at build
+time and embeds the result, and the button saves it.  To settle first:
+- skirt setpoints: the page offers 0.05/0.10/0.15/0.20; the file has 0.10;
+- relaxed imaging points are shown on the page but dropped from the spline;
+- the page takes the minimum eta within ± the beam margin, whereas a spline is
+  evaluated at one point (document, not a bug);
+- add a test that compares the embedded JSON with the page's curve data, which
+  nothing does today.
+

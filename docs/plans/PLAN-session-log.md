@@ -780,3 +780,16 @@ source only (WRAPUP item 1). Top-level key = `calc_name`, else Stroh's name
 `docs/architecture/ngect-json-schema.md`. The Rev F file must be regenerated
 after the A17 polish-refine campaign lands. Note: engine eta at the native beam
 is 1.024 for revC mid+long (capped array), so the legacy-reader test allows 3%.
+
+**SESSION DELTA (18 Dec 2026 — conventions, decisions, environment).**
+Answered: simulation geometry, b_min conventions (3-D vs 2-D vs projected),
+and Stroh's unexplained b_min values.  All recorded in
+`docs/architecture/mstroh_comparison.md` "Baseline-length conventions".
+Decisions (bmason): b_min/b_max follow the official Rev F configuration
+document (A20, document needed); ngECT must read our JSON, so it carries
+Stroh's six fields with removable extras (done, 97ab547); a download button is
+wanted, with its nuances open (A22).  Questions for Stroh about the ngECT
+loader, plus the Rev C long spline gap (A21).  A17 launched by bmason 18 Dec;
+freeze active.  The agent container now has a shared venv, `~/venv` (CLAUDE.md
+Environment).
+
