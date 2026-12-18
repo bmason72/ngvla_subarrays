@@ -767,3 +767,16 @@ server-side code anywhere in the repo; reports are static, self-contained HTML
 opened via `file://` with no external `<script src>`. The "php" grep hits in
 `curvegen/reports/ngvla-curves-release*.html` are base64 image data. No
 change needed; a PHP issue would only matter for whatever server hosts them.
+
+**SESSION DELTA (18 Dec 2026 — ngECT JSON per campaign).** `sa_select/export_ngect.py`
+now writes one Stroh-readable file per released 4 h track campaign:
+`sa_select/data/ngect_subarray_data_{revf,revd,revc}_track.json`, replacing the
+single Rev F `ngect_subarray_data.json`. Entries are flat: Stroh's six legacy
+fields (spline = point-source curve) plus removable extras (`sa_name`,
+per-curve metadata; Rev F also the imaging curve as `*_img`). Rev D/C are point
+source only (WRAPUP item 1). Top-level key = `calc_name`, else Stroh's name
+(`coreInner`, `spiral+outerCore`, `mid+spiral+outerCore`), else our name.
+`strip_to_legacy` / `--legacy-only` remove the extras. Schema:
+`docs/architecture/ngect-json-schema.md`. The Rev F file must be regenerated
+after the A17 polish-refine campaign lands. Note: engine eta at the native beam
+is 1.024 for revC mid+long (capped array), so the legacy-reader test allows 3%.

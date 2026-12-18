@@ -100,8 +100,9 @@ campaign_tasks.py groups` (no CASA) lists the new subarray correctly.
   subarray.
 - Inspect the new curve(s) for the step-2 cap risk (long flat high-eta
   coarse tail).
-- Regenerate `sa_select/data/ngect_subarray_data.json`:
-  `python3 sa_select/export_ngect.py` -- tolerates offered-but-unmeasured
+- Regenerate the ngECT JSON files `sa_select/data/ngect_subarray_data_<rev>_track.json`
+  (schema: `docs/architecture/ngect-json-schema.md`):
+  `python3 -m sa_select.export_ngect` -- tolerates offered-but-unmeasured
   subarrays (skips, warns, records in `_meta.skipped_subarrays`), but
   raises if a subarray has samples with no natural-weight anchor
   (`export_ngect.py:build_subarray_entry`).

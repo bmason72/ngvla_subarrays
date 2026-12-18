@@ -1,23 +1,35 @@
-"""Export Rev F ngECT sensitivity curves as scipy PPoly JSON.
+"""Export ngECT sensitivity curves (Rev F, Rev D, Rev C.01) as scipy PPoly JSON.
 
-The output is intentionally close to Michael Stroh's ``subarray_data.json``:
-each subarray has legacy top-level ``b_min``, ``b_max``, ``N_ant`` and
-``theta_nat_30_GHz`` fields, plus serialized cubic PPoly splines.  Two
-conventions differ deliberately from Stroh's table and are recorded in
+One file per released 4 h track campaign (``RELEASED_TRACK_CAMPAIGNS``).  Each
+file is readable by code written for Michael Stroh's ``subarray_data.json``:
+every subarray entry carries the six legacy top-level fields ``b_min``,
+``b_max``, ``N_ant``, ``theta_nat_30_GHz``, ``spline_type`` ("cubic") and
+``spline_params`` ([c, x] for ``scipy.interpolate.PPoly``; x = log10(theta_mas),
+y = eta).  The legacy spline is the POINT-SOURCE curve.  Everything else is a
+flat, removable extra field (``strip_to_legacy`` / ``--legacy-only`` removes
+them).  Rev F additionally carries the imaging (skirt <= 0.10) curve in the
+same fields with an ``_img`` suffix; Rev D and Rev C are point source only
+(release scope, docs/plans/WRAPUP.md item 1).
+
+Two conventions differ deliberately from Stroh's table and are recorded in
 ``_meta``:
 
 * angular coordinates here are geometric-mean FWHM in mas.  Stroh's delivered
   table used the quadrature sum of beam axes, inflating near-circular beams by
   about sqrt(2);
-* ``b_min`` and ``b_max`` here are physical 3-D Rev F baseline lengths from
-  ``subarrays.csv``.  Stroh's values are projected uv baselines at mid-track.
+* ``b_min`` and ``b_max`` here are 3-D |B| baseline lengths from the
+  campaign's ``subarrays*.csv`` (computed from the .cfg files); the
+  convention is pending confirmation against the official Rev F configuration
+  document.  How Stroh's values were derived is unverified.
 
 The curve values come from the shared ``Envelope`` engine, not raw samples.
 Point-source curves minimize eta.  Imaging curves use the strict skirt <= 0.10
 engine choices where such a domain exists; for capped heterogeneous arrays
 whose capped domain has no strict points, the exported imaging curve falls back
 to the engine's relaxed best-achievable-skirt choices and marks that in the
-curve's ``selection_policy`` field.
+curve's ``selection_policy_img`` field.
+
+Schema and regeneration: docs/architecture/ngect-json-schema.md.
 """
 
 from __future__ import annotations
@@ -34,10 +46,30 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 import numpy as np
 from scipy.interpolate import PchipInterpolator, PPoly
 
-from .curves import CurveLibrary, DATA_DIR
+from .curves import CurveLibrary, DATA_DIR, load_registry
 
 GENERATOR = "sa_select/export_ngect.py"
-DEFAULT_OUTPUT = os.path.join(DATA_DIR, "ngect_subarray_data.json")
+
+# Released 4 h track campaigns exported by default: rev -> include imaging curve.
+# Release scope (docs/plans/WRAPUP.md item 1): Rev F ships point-source and
+# imaging curves; Rev D and Rev C.01 ship point-source only.  This mirrors
+# curvegen/make_report.py RELEASE_COMBOS / RELEASE_PTSRC_ONLY.  Snapshot and
+# MFS campaigns are not exported by default.
+RELEASED_TRACK_CAMPAIGNS = {"revF": True, "revD": False, "revC": False}
+SIM_MODE = "track"
+DEFAULT_OUTPUT_DIR = DATA_DIR
+
+LEGACY_FIELDS = (
+    "b_min", "b_max", "N_ant", "theta_nat_30_GHz", "spline_type", "spline_params",
+)
+IMG_SUFFIX = "_img"
+
+# Stroh's lookup names, used only where the subarray has no calc_name.
+STROH_NAMES = {
+    "core-inner": "coreInner",
+    "spiral+core-outer": "spiral+outerCore",
+    "mid+spiral+core-outer": "mid+spiral+outerCore",
+}
 GRID_DEX = 0.01
 CONTIGUOUS_RATIO = 10 ** (2 * GRID_DEX)
 IMAGING_SKIRT_MAX = 0.10
@@ -45,6 +77,12 @@ MAX_RELATIVE_SPLINE_ERROR = 0.009
 
 CURVE_POINT_SOURCE = "point_source"
 CURVE_IMAGING = "imaging_s0_0.10"
+
+CURVE_FIELDS = (
+    "spline_type", "spline_params", "spline_method", "domain_log10_theta_mas",
+    "eta_min", "eta_max", "n_knots", "dropped_spans_log10_theta_mas",
+    "selection_policy",
+)
 
 POLICY_POINT_SOURCE = "point_source_min_eta"
 POLICY_STRICT = "strict_only"
@@ -72,30 +110,67 @@ class SplineStats:
     curve_errors: Dict[Tuple[str, str], float]
 
 
-def _meta(skipped_subarrays: Optional[Sequence[str]] = None) -> Dict[str, object]:
+def default_output_path(rev: str, output_dir: str = DEFAULT_OUTPUT_DIR) -> str:
+    return os.path.join(
+        output_dir, "ngect_subarray_data_%s_%s.json" % (rev.lower(), SIM_MODE))
+
+
+def export_key(info) -> str:
+    """Top-level lookup name for one subarray (see the schema doc).
+
+    calc_name from the subarrays CSV if set, else Stroh's name where one
+    exists, else our own subarray name.
+    """
+    return info.calc_name or STROH_NAMES.get(info.name, info.name)
+
+
+def _meta(rev: str = "revF", skipped_subarrays: Optional[Sequence[str]] = None,
+          samples_csv: Optional[str] = None, subarrays_csv: Optional[str] = None,
+          imaging: bool = True, added_fields: Optional[Sequence[str]] = None
+          ) -> Dict[str, object]:
     meta: Dict[str, object] = {
         "generator": GENERATOR,
-        "data_provenance": "sa_select/data/revf_curves.csv (curvegen collect.py)",
-        "rev": "revF",
+        "data_provenance": "sa_select/data/%s (curvegen collect.py); "
+                           "subarray metadata sa_select/data/%s"
+                           % (samples_csv or "revf_curves.csv",
+                              subarrays_csv or "subarrays.csv"),
+        "rev": rev,
         "sim_mode": "4h_track",
         "reference_freq_GHz": 30.0,
+        "legacy_fields": list(LEGACY_FIELDS),
+        "added_fields": list(added_fields or []),
+        "key_naming": (
+            "top-level key = calc_name from the subarrays CSV if non-empty "
+            "(e.g. core+spiral -> 'spiral+core'); else Stroh's name where one "
+            "exists (core-inner -> 'coreInner', spiral+core-outer -> "
+            "'spiral+outerCore', mid+spiral+core-outer -> "
+            "'mid+spiral+outerCore'); else our subarray name. Our name is "
+            "always in the 'sa_name' field."
+        ),
         "eta_definition": (
             "dirty-image rms at the operating point divided by the "
             "natural-untapered dirty rms, at the 30 GHz reference. "
             "Convention warning: theta here is geometric-mean FWHM in mas; "
             "mstroh/subarray_data.json thetas are quadrature-sum values, "
             "about sqrt(2) larger for near-circular beams (see "
-            "docs/architecture/mstroh_comparison.md finding 1). Convention warning: b_min/b_max "
-            "here are physical 3-D baseline lengths from the Rev F .cfg files; "
-            "Stroh's are projected-uv baselines at mid-track."
+            "docs/architecture/mstroh_comparison.md finding 1). Convention "
+            "warning: b_min/b_max here are 3-D |B| baseline lengths from the "
+            "campaign's .cfg files; this convention is pending confirmation "
+            "against the official Rev F configuration document, and the "
+            "derivation of Stroh's b_min/b_max is unverified."
         ),
         "beam_cap_units": "arcsec at 30 GHz",
         "spline_convention": "x = log10(theta_mas), y = eta, scipy PPoly [c, x]",
         "curve_selection_policy": (
-            "point_source is the engine min-eta curve. imaging_s0_0.10 is "
-            "strict skirt <= 0.10 where a strict capped-domain run exists; "
-            "otherwise it is the engine relaxed best-achievable-skirt curve, "
-            "marked selection_policy='relaxed_best_achievable_no_strict_domain'."
+            "Unsuffixed spline fields (the legacy spline) are the point_source "
+            "engine min-eta curve."
+            + (" Fields with suffix '_img' are the imaging (skirt <= 0.10) "
+               "curve: strict where a strict capped-domain run exists; "
+               "otherwise the engine relaxed best-achievable-skirt curve, "
+               "marked selection_policy_img='relaxed_best_achievable_no_strict_domain'."
+               if imaging else
+               " This campaign is released point-source only: no imaging "
+               "('_img') fields.")
         ),
         "knot_policy": (
             "seed knots are every 5th kept point plus endpoints; additional "
@@ -106,7 +181,7 @@ def _meta(skipped_subarrays: Optional[Sequence[str]] = None) -> Dict[str, object
     }
     if meta["skipped_subarrays"]:
         meta["skipped_subarrays_reason"] = (
-            "offered in subarrays.csv (the offered set) but zero curve "
+            "offered in the subarrays CSV (the offered set) but zero curve "
             "samples are tabulated yet for this subarray -- it is awaiting "
             "its curvegen campaign sweep (legitimate, temporary; see "
             "docs/plans/spiral-plus-campaign-plan.md). This export is "
@@ -315,35 +390,68 @@ def theta_nat_30_ghz_mas(lib: CurveLibrary, name: str) -> float:
     return float(matches[0].resolution * 1e3)
 
 
-def build_subarray_entry(lib: CurveLibrary, name: str) -> Tuple[Dict[str, object], Dict[str, float]]:
+def build_subarray_entry(lib: CurveLibrary, name: str, imaging: bool = True
+                         ) -> Tuple[Dict[str, object], Dict[str, float]]:
     info = lib.subarrays[name]
     entry: Dict[str, object] = {
         "b_min": float(info.b_min_m),
         "b_max": float(info.b_max_m),
         "N_ant": int(info.n_ant),
         "theta_nat_30_GHz": theta_nat_30_ghz_mas(lib, name),
+        "sa_name": name,
         "beam_convention": "geometric_mean_fwhm_mas",
     }
     if info.beam_cap_arcsec is not None:
         entry["beam_cap_arcsec_30ghz"] = float(info.beam_cap_arcsec)
 
-    curves: Dict[str, object] = {}
     errors: Dict[str, float] = {}
-    for curve_key in (CURVE_POINT_SOURCE, CURVE_IMAGING):
+    keys = [(CURVE_POINT_SOURCE, "")]
+    if imaging:
+        keys.append((CURVE_IMAGING, IMG_SUFFIX))
+    for curve_key, suffix in keys:
         curve = build_export_curve(lib, name, curve_key)
-        curves[curve_key], errors[curve_key] = serialize_curve(curve)
-    entry["curves"] = curves
+        fields, errors[curve_key] = serialize_curve(curve)
+        for field, value in fields.items():
+            entry[field + suffix] = value
     return entry, errors
 
 
-def build_export(lib: Optional[CurveLibrary] = None) -> Tuple[Dict[str, object], SplineStats]:
+def curve_fields(entry: Dict[str, object], curve_key: str) -> Dict[str, object]:
+    """The per-curve field group of a flat entry, with suffixes removed."""
+    suffix = IMG_SUFFIX if curve_key == CURVE_IMAGING else ""
+    return {f: entry[f + suffix] for f in CURVE_FIELDS if f + suffix in entry}
+
+
+def _added_fields(entries: Dict[str, Dict[str, object]]) -> List[str]:
+    """Non-legacy per-entry field names; every entry must carry the same set."""
+    sets = {tuple(sorted(set(e) - set(LEGACY_FIELDS) - {"beam_cap_arcsec_30ghz"}))
+            for e in entries.values()}
+    if len(sets) > 1:
+        raise ValueError("subarray entries carry inconsistent added fields")
+    added = set(sets.pop()) if sets else set()
+    if any("beam_cap_arcsec_30ghz" in e for e in entries.values()):
+        added.add("beam_cap_arcsec_30ghz")
+    return sorted(added)
+
+
+def build_export(lib: Optional[CurveLibrary] = None, rev: str = "revF",
+                 imaging: Optional[bool] = None,
+                 samples_csv: Optional[str] = None,
+                 subarrays_csv: Optional[str] = None
+                 ) -> Tuple[Dict[str, object], SplineStats]:
+    """Build the full JSON dict for one campaign.
+
+    ``imaging`` defaults to the release scope for ``rev``.
+    """
     lib = lib or CurveLibrary()
+    if imaging is None:
+        imaging = RELEASED_TRACK_CAMPAIGNS.get(rev, False)
     curve_errors: Dict[Tuple[str, str], float] = {}
     skipped: List[str] = []
-    entries: Dict[str, object] = {}
+    entries: Dict[str, Dict[str, object]] = {}
 
     for name in lib.names():
-        # A subarray can be offered (a row in subarrays.csv) before its
+        # A subarray can be offered (a row in the subarrays CSV) before its
         # curvegen campaign sweep has produced any tabulated samples -- that
         # is legitimate and temporary (see
         # docs/plans/spiral-plus-campaign-plan.md).  Skip it, but loudly: a
@@ -353,8 +461,13 @@ def build_export(lib: Optional[CurveLibrary] = None) -> Tuple[Dict[str, object],
         if not lib.samples.get(name):
             skipped.append(name)
             continue
-        entry, errors = build_subarray_entry(lib, name)
-        entries[name] = entry
+        entry, errors = build_subarray_entry(lib, name, imaging=imaging)
+        key = export_key(lib.subarrays[name])
+        if key in entries:
+            raise ValueError(
+                "export key %r is used by both %r and %r"
+                % (key, entries[key]["sa_name"], name))
+        entries[key] = entry
         for curve_key, error in errors.items():
             curve_errors[(name, curve_key)] = error
 
@@ -366,11 +479,32 @@ def build_export(lib: Optional[CurveLibrary] = None) -> Tuple[Dict[str, object],
             file=sys.stderr,
         )
 
-    out: Dict[str, object] = {"_meta": _meta(skipped_subarrays=skipped)}
+    out: Dict[str, object] = {"_meta": _meta(
+        rev=rev, skipped_subarrays=skipped, samples_csv=samples_csv,
+        subarrays_csv=subarrays_csv, imaging=imaging,
+        added_fields=_added_fields(entries))}
     out.update(entries)
 
     max_error = max(curve_errors.values()) if curve_errors else 0.0
     return out, SplineStats(max_relative_error=max_error, curve_errors=curve_errors)
+
+
+def strip_to_legacy(data: Dict[str, object]) -> Dict[str, object]:
+    """Only Stroh's six legacy fields per entry, and no ``_meta``."""
+    return {
+        key: {f: entry[f] for f in LEGACY_FIELDS}
+        for key, entry in data.items()
+        if key != "_meta"
+    }
+
+
+def build_campaign_export(rev: str) -> Tuple[CurveLibrary, Dict[str, object], SplineStats]:
+    """Library + export dict for a released track campaign."""
+    lib = CurveLibrary.for_config(rev, SIM_MODE)
+    subs_csv, samp_csv = load_registry()[(rev, SIM_MODE)]
+    data, stats = build_export(lib, rev=rev, samples_csv=samp_csv,
+                               subarrays_csv=subs_csv)
+    return lib, data, stats
 
 
 def write_json(data: Dict[str, object], output_path: str) -> None:
@@ -397,11 +531,20 @@ def write_qa_plots(lib: CurveLibrary, data: Dict[str, object], qa_dir: str) -> N
     os.makedirs(qa_dir, exist_ok=True)
     # `data` omits any offered subarray build_export skipped for lack of
     # tabulated samples (see build_export) -- plot only what was exported.
-    for name in [n for n in lib.names() if n in data]:
-        fig, axes = plt.subplots(2, 1, figsize=(7.0, 6.2), sharex=False)
-        for ax, curve_key in zip(axes, (CURVE_POINT_SOURCE, CURVE_IMAGING)):
+    for name in lib.names():
+        key = export_key(lib.subarrays[name])
+        if key not in data:
+            continue
+        curve_keys = [CURVE_POINT_SOURCE]
+        if "spline_params" + IMG_SUFFIX in data[key]:
+            curve_keys.append(CURVE_IMAGING)
+        fig, axes = plt.subplots(len(curve_keys), 1,
+                                 figsize=(7.0, 3.1 * len(curve_keys) + 0.0),
+                                 sharex=False, squeeze=False)
+        axes = axes[:, 0]
+        for ax, curve_key in zip(axes, curve_keys):
             curve = build_export_curve(lib, name, curve_key)
-            curve_json = data[name]["curves"][curve_key]
+            curve_json = curve_fields(data[key], curve_key)
             c, x = curve_json["spline_params"]
             spline = PPoly(np.asarray(c, dtype=float), np.asarray(x, dtype=float))
             domain = curve_json["domain_log10_theta_mas"]
@@ -431,25 +574,57 @@ def write_qa_plots(lib: CurveLibrary, data: Dict[str, object], qa_dir: str) -> N
         plt.close(fig)
 
 
-def export(output_path: str = DEFAULT_OUTPUT, qa_dir: Optional[str] = None) -> SplineStats:
-    lib = CurveLibrary()
-    data, stats = build_export(lib)
-    write_json(data, output_path)
+def export(rev: str = "revF", output_path: Optional[str] = None,
+           qa_dir: Optional[str] = None, legacy_only: bool = False) -> SplineStats:
+    """Export one campaign to ``output_path`` (default: sa_select/data/)."""
+    lib, data, stats = build_campaign_export(rev)
+    output_path = output_path or default_output_path(rev)
+    write_json(strip_to_legacy(data) if legacy_only else data, output_path)
     if qa_dir:
         write_qa_plots(lib, data, qa_dir)
     return stats
 
 
-def main(argv: Optional[Sequence[str]] = None) -> SplineStats:
-    parser = argparse.ArgumentParser(description="Export Rev F ngECT PPoly curves.")
-    parser.add_argument("-o", "--output", default=DEFAULT_OUTPUT, help="output JSON path")
-    parser.add_argument(
-        "--qa-dir",
-        default=None,
-        help="optional directory for per-subarray QA PNG plots",
-    )
+def export_all(output_dir: str = DEFAULT_OUTPUT_DIR, qa_dir: Optional[str] = None,
+               legacy_only: bool = False,
+               revs: Optional[Sequence[str]] = None) -> Dict[str, SplineStats]:
+    """Export the released track campaigns (or ``revs``) into ``output_dir``."""
+    out: Dict[str, SplineStats] = {}
+    for rev in (revs or list(RELEASED_TRACK_CAMPAIGNS)):
+        out[rev] = export(
+            rev, default_output_path(rev, output_dir),
+            qa_dir=os.path.join(qa_dir, rev) if qa_dir else None,
+            legacy_only=legacy_only)
+    return out
+
+
+def main(argv: Optional[Sequence[str]] = None) -> Dict[str, SplineStats]:
+    parser = argparse.ArgumentParser(
+        description="Export ngECT PPoly curves for the released 4 h track "
+                    "campaigns (Rev F, Rev D, Rev C.01).")
+    parser.add_argument("--rev", choices=list(RELEASED_TRACK_CAMPAIGNS),
+                        default=None, help="export only this campaign")
+    parser.add_argument("--output-dir", default=None,
+                        help="directory for the output files (default sa_select/data)")
+    parser.add_argument("-o", "--output", default=None,
+                        help="output JSON path (requires --rev)")
+    parser.add_argument("--legacy-only", action="store_true",
+                        help="write only Stroh's six legacy fields per entry, "
+                             "no _meta (requires --output-dir or -o, so the "
+                             "full files are not overwritten)")
+    parser.add_argument("--qa-dir", default=None,
+                        help="optional directory for per-subarray QA PNG plots")
     args = parser.parse_args(argv)
-    return export(output_path=args.output, qa_dir=args.qa_dir)
+    if args.output and not args.rev:
+        parser.error("-o/--output requires --rev")
+    if args.legacy_only and not (args.output or args.output_dir):
+        parser.error("--legacy-only requires --output-dir or -o")
+    if args.output:
+        return {args.rev: export(args.rev, args.output, qa_dir=args.qa_dir,
+                                 legacy_only=args.legacy_only)}
+    return export_all(args.output_dir or DEFAULT_OUTPUT_DIR, qa_dir=args.qa_dir,
+                      legacy_only=args.legacy_only,
+                      revs=[args.rev] if args.rev else None)
 
 
 if __name__ == "__main__":

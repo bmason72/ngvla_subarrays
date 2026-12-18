@@ -12,7 +12,8 @@ curves. T6 (final memo pass, release commit and tag) is open. Queue:
 - S7 is complete. bmason reviewed the report. There is no beam cap for
   spiral+10 (D16), and spiral+5 outranking spiral under the efficient
   heuristic is accepted (D17).
-- The curve data, the regenerated `ngect_subarray_data.json` and the
+- The curve data, the regenerated ngECT JSON (now three per-campaign files, see
+  `docs/architecture/ngect-json-schema.md`) and the
   report-chart/colour fix are committed.
 - The release-report security review is reconciled; see
   `docs/ops/release-report-security-reconciliation.md`. Nothing blocks

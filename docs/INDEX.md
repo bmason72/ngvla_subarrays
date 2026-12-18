@@ -31,6 +31,7 @@ on any path below to see its full history.
 | [architecture/PSF_DIAGNOSTICS.md](architecture/PSF_DIAGNOSTICS.md) | How reports measure and present PSF quality: captures, Gaussian reference, restoring beam, lookup | active |
 | [architecture/ETA_JUMPS.md](architecture/ETA_JUMPS.md) | Why eta curves jump: sampling, skirt crossings, interpolation limits; when jumps are real | active |
 | [architecture/mstroh_comparison.md](architecture/mstroh_comparison.md) | Validation against Stroh's taper package; sqrt(2) beam-convention finding; what to adopt | active |
+| [architecture/ngect-json-schema.md](architecture/ngect-json-schema.md) | ngECT subarray JSON files (Rev F/D/C track): legacy vs added fields, key naming, conventions, stripping, regeneration | active, 18 Dec 2026 |
 | [architecture/curve-product-design.md](architecture/curve-product-design.md) | curveRefactor design note: versioned evaluated-envelope curve product, PSF attachment sizing, single Python/JS evaluation contract, additive migration | design note, 7 Sep 2026, implementation not started |
 | [ops/ADDING_A_SUBARRAY.md](ops/ADDING_A_SUBARRAY.md) | Checklist of every place that must change when a new subarray is added to a campaign (config, metadata, report colours, tests, memo) | active |
 | [ops/casaLocation.md](ops/casaLocation.md) | TACC Stampede3 CASA: casapy wrapper, quotas, MS and scratch layout | active |
